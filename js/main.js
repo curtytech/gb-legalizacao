@@ -292,3 +292,33 @@ AOS.init({
 
 })(jQuery);
 
+// Leia mais para parágrafos maiores que 100 caracteres
+$(function () {
+  $('.practice-area p.js-leia-mais').each(function () {
+    var $p = $(this);
+    var full = $p.text().trim();
+    if (full.length <= 60) return;
+
+    var short = full.slice(0, 60).trim() + '…';
+    $p.data('full', full);
+    $p.text(short);
+
+    var $link = $('<a href="#" class="d-inline-block mt-2 text-primary read-more-link">Leia mais</a>');
+    $link.on('click', function (e) {
+      e.preventDefault();
+      var expanded = $p.data('expanded') === true;
+      if (expanded) {
+        $p.text(short);
+        $p.data('expanded', false);
+        $link.text('Leia mais');
+      } else {
+        $p.text(full);
+        $p.data('expanded', true);
+        $link.text('Mostrar menos');
+      }
+    });
+
+    $p.after($link);
+  });
+});
+
